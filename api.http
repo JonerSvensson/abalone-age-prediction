@@ -1,4 +1,37 @@
 @address = http://127.0.0.1:5000
+@token = {{login.response.body.token}}
+
+### Login (200)
+# @name login
+POST {{address}}/login
+Content-Type: application/json
+
+{
+	"username": "jonas",
+	"password": "password"
+}
+
+### Wrong password (401)
+POST {{address}}/login
+Content-Type: application/json
+
+{
+	"username": "jonas",
+	"password": "wrong"
+}
+
+### Predict without token (401)
+POST {{address}}/predict
+Content-Type: application/json
+
+{
+	"Sex": "F",
+	"Length": 110,
+	"Height": 30,
+	"Whole_weight": 180,
+	"Shucked_weight": 75,
+	"Shell_weight": 55
+}
 
 ### Health (200)
 GET {{address}}/health
@@ -9,6 +42,7 @@ GET {{address}}/model-info
 ### Predict age (200)
 POST {{address}}/predict
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
 	"Sex": "F",
@@ -22,6 +56,7 @@ Content-Type: application/json
 ### Batch prediction (200)
 POST {{address}}/predict/batch
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 [
 	{
@@ -53,6 +88,7 @@ Content-Type: application/json
 ### Missing fields (400)
 POST {{address}}/predict
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
 	"Sex": "F",
@@ -62,6 +98,7 @@ Content-Type: application/json
 ### Invalid sex (400)
 POST {{address}}/predict
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
 	"Sex": "X",
@@ -75,6 +112,7 @@ Content-Type: application/json
 ### Text instead of number (400)
 POST {{address}}/predict
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
 	"Sex": "F",
@@ -88,6 +126,7 @@ Content-Type: application/json
 ### Batch with one invalid abalone (400)
 POST {{address}}/predict/batch
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 [
 	{
@@ -111,5 +150,6 @@ Content-Type: application/json
 ### Empty batch (400)
 POST {{address}}/predict/batch
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 []
