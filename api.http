@@ -1,0 +1,115 @@
+@address = http://127.0.0.1:5000
+
+### Health (200)
+GET {{address}}/health
+
+### Model info (200)
+GET {{address}}/model-info
+
+### Predict age (200)
+POST {{address}}/predict
+Content-Type: application/json
+
+{
+	"Sex": "F",
+	"Length": 110,
+	"Height": 30,
+	"Whole_weight": 180,
+	"Shucked_weight": 75,
+	"Shell_weight": 55
+}
+
+### Batch prediction (200)
+POST {{address}}/predict/batch
+Content-Type: application/json
+
+[
+	{
+		"Sex": "F",
+		"Length": 110,
+		"Height": 30,
+		"Whole_weight": 180,
+		"Shucked_weight": 75,
+		"Shell_weight": 55
+	},
+	{
+		"Sex": "I",
+		"Length": 60,
+		"Height": 15,
+		"Whole_weight": 30,
+		"Shucked_weight": 12,
+		"Shell_weight": 9
+	},
+	{
+		"Sex": "F",
+		"Length": 140,
+		"Height": 45,
+		"Whole_weight": 380,
+		"Shucked_weight": 120,
+		"Shell_weight": 130
+	}
+]
+
+### Missing fields (400)
+POST {{address}}/predict
+Content-Type: application/json
+
+{
+	"Sex": "F",
+	"Length": 110
+}
+
+### Invalid sex (400)
+POST {{address}}/predict
+Content-Type: application/json
+
+{
+	"Sex": "X",
+	"Length": 110,
+	"Height": 30,
+	"Whole_weight": 180,
+	"Shucked_weight": 75,
+	"Shell_weight": 55
+}
+
+### Text instead of number (400)
+POST {{address}}/predict
+Content-Type: application/json
+
+{
+	"Sex": "F",
+	"Length": "long",
+	"Height": 30,
+	"Whole_weight": 180,
+	"Shucked_weight": 75,
+	"Shell_weight": 55
+}
+
+### Batch with one invalid abalone (400)
+POST {{address}}/predict/batch
+Content-Type: application/json
+
+[
+	{
+		"Sex": "F",
+		"Length": 110,
+		"Height": 30,
+		"Whole_weight": 180,
+		"Shucked_weight": 75,
+		"Shell_weight": 55
+	},
+	{
+		"Sex": "X",
+		"Length": 60,
+		"Height": 15,
+		"Whole_weight": 30,
+		"Shucked_weight": 12,
+		"Shell_weight": 9
+	}
+]
+
+### Empty batch (400)
+POST {{address}}/predict/batch
+Content-Type: application/json
+
+[]
