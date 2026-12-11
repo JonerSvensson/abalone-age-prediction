@@ -25,7 +25,7 @@ TOKEN_HOURS = 1
 # Users
 USERS = {
 	"jonas": "password",
-	"teacher": "pass123",
+	"sten": "pass123",
 }
 
 # Validate data. Check if valid JSON and inputs
